@@ -1,7 +1,7 @@
 ---
 title: "React Server Components: A Practical Guide for 2025"
 description: "Learn React Server Components: how they work, when to use them, and key patterns for Next.js development."
-pubDate: 2025-08-20
+pubDate: 2026-05-04
 tags: ["react", "nextjs", "frontend", "typescript", "architecture"]
 readingTime: 10
 draft: false

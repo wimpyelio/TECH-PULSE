@@ -1,7 +1,7 @@
 ---
 title: "Drizzle ORM vs Prisma: Which TypeScript ORM Should You Use in 2025?"
 description: "A hands-on comparison of Drizzle ORM and Prisma across performance, DX, bundle size, and migrations — so you can pick the right tool for your stack."
-pubDate: 2025-06-10
+pubDate: 2026-04-26
 tags: ["typescript", "databases", "orm", "backend"]
 readingTime: 9
 draft: false

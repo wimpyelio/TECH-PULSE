@@ -1,7 +1,7 @@
 ---
 title: "Bun vs Node.js: Performance, Compatibility, and When to Switch in 2025"
 description: "A practical breakdown of Bun vs Node.js across startup time, HTTP throughput, ecosystem compatibility, and real production trade-offs — no synthetic benchmarks."
-pubDate: 2025-07-15
+pubDate: 2026-04-30
 tags: ["bun", "nodejs", "javascript", "runtime", "performance"]
 readingTime: 8
 draft: false
