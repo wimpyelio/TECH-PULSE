@@ -1,0 +1,49 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags?: string[];
+  readingTime?: number;
+  heroImage?: string;
+}
+
+const { slug, title, pubDate, tags = [], readingTime } = Astro.props;
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+const meta = [
+  formatDate(pubDate),
+  ...tags.map((tag) => `/${tag}`),
+  readingTime ? `${readingTime} min read` : undefined,
+].filter(Boolean);
+---
+
+<article class="border-b border-border py-5 last:border-b-0 sm:py-6">
+  <a
+    href={`/blog/${slug}`}
+    class="group flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+  >
+    <h2 class="min-w-0 font-serif text-subhead text-primary">
+      <span class="decoration-accent decoration-1 underline-offset-[0.18em] group-hover:underline">
+        {title}
+      </span>
+    </h2>
+
+    <p class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-snug text-muted sm:max-w-[42%] sm:justify-end">
+      {meta.map((item, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">&#183;</span>}
+          <span>{item}</span>
+        </>
+      ))}
+    </p>
+  </a>
+</article>

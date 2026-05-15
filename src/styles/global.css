@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --bg-primary: #0a0a0a;
+    --bg-surface: #111111;
+    --border-color: #1f1f1f;
+    --text-primary: #f0ece4;
+    --text-muted: #6b6860;
+    --accent: #d4f03c;
+  }
+
+  .light {
+    --bg-primary: #fafaf7;
+    --bg-surface: #f3f0e9;
+    --border-color: #dedbd2;
+    --text-primary: #1a1917;
+    --text-muted: #8a8680;
+    --accent: #5a7a00;
+  }
+
+  html {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: theme('fontFamily.sans');
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text-primary);
+    font-family: theme('fontFamily.serif');
+    font-weight: 400;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 1.65rem + 3vw, 3rem);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2rem);
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 1rem + 0.7vw, 1.25rem);
+    line-height: 1.1;
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  strong,
+  b {
+    font-weight: 500;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: theme('fontFamily.mono');
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  .astro-code,
+  .astro-code span {
+    background-color: var(--shiki-dark-bg) !important;
+    color: var(--shiki-dark) !important;
+  }
+
+  html.light .astro-code,
+  html.light .astro-code span {
+    background-color: var(--shiki-light-bg) !important;
+    color: var(--shiki-light) !important;
+  }
+
+  .astro-code {
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 2rem 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+  }
+
+  @media (max-width: 420px) {
+    body {
+      line-height: 1.7;
+    }
+
+    p {
+      line-height: 1.7;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+
+const posts = allPosts.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+
+<BaseLayout
+  title="TechPulse | Developer Articles That Don't Waste Your Time"
+  description="In-depth technical articles on TypeScript, modern runtimes, and frontend architecture. Practical guides for working developers."
+>
+  <section class="mb-12 pt-4 sm:mb-16 sm:pt-8">
+    <h1 class="max-w-content font-serif text-display italic text-primary">
+      Clear notes on TypeScript, runtimes, and the places where frontend architecture meets product judgment.
+    </h1>
+  </section>
+
+  <section aria-labelledby="posts-heading">
+    <h2 id="posts-heading" class="mb-4 font-sans text-sm font-medium text-muted">
+      All articles / {posts.length} published
+    </h2>
+
+    {posts.length === 0 ? (
+      <p class="py-8 text-muted">No posts published yet. Check back soon.</p>
+    ) : (
+      <div>
+        {posts.map((post) => (
+          <PostCard
+            slug={post.id.replace(/\.(md|mdx)$/, '')}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            tags={post.data.tags}
+            readingTime={post.data.readingTime}
+            heroImage={post.data.heroImage}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Local environment and deployment metadata
+.env
+.env.local
+.env*.local
+.vercel/

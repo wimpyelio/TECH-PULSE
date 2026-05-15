@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  pubDate?: Date;
+  updatedDate?: Date;
+  tags?: string[];
+  isArticle?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  pubDate,
+  updatedDate,
+  tags = [],
+  isArticle = false,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = ogImage
+  ? new URL(ogImage, siteUrl).toString()
+  : `${siteUrl}/og-default.png`;
+
+const siteName = 'TechPulse';
+
+const jsonLd = isArticle
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      image: ogImageUrl,
+      datePublished: pubDate?.toISOString(),
+      dateModified: (updatedDate ?? pubDate)?.toISOString(),
+      author: { '@type': 'Organization', name: siteName },
+      publisher: { '@type': 'Organization', name: siteName },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      keywords: tags.join(', '),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteName,
+      url: siteUrl,
+      description,
+    };
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
+    </script>
+
+    <title>{title} | {siteName}</title>
+  </head>
+
+  <body class="antialiased">
+    <Header />
+
+    <main class="mx-auto max-w-content px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-16">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const htmlElement = document.documentElement;
+
+      themeToggle?.addEventListener('click', () => {
+        const isLight = htmlElement.classList.toggle('light');
+        htmlElement.classList.toggle('dark', !isLight);
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      });
+    </script>
+  </body>
+</html>
